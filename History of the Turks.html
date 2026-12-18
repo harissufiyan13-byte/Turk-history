@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>History of the Turks | From Origins to Today</title>
+<meta name="claude:search" content="An interactive history site about the Turks, from Central Asian origins and the Göktürk khaganates to the Seljuks, the Ottoman Empire and the Republic of Türkiye. It has an expandable timeline, key figures with era filters, surprising facts and an eight-question quiz. Red and gold design with light and dark modes. Also known as Türk Tarihi.">
+<meta name="description" content="Explore the history of the Turks, from their Central Asian origins to modern Türkiye.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8102e;--gold:#d4a84f;--bg:#f6f4f0;--sf:#fff;--tx:#232323;--mu:#66625c;--bd:#e4dfd8;--sh:0 12px 32px rgba(40,20,20,.09);--nav:rgba(255,255,255,.85);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--sf:#1e1e1e;--tx:#f1eee9;--mu:#aaa49b;--bd:#363636;--sh:0 12px 32px rgba(0,0,0,.4);--nav:rgba(22,22,22,.88);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121212;--sf:#1e1e1e;--tx:#f1eee9;--mu:#aaa49b;--bd:#363636;--sh:0 12px 32px rgba(0,0,0,.4);--nav:rgba(22,22,22,.88);color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7;transition:background .3s,color .3s;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nav);backdrop-filter:blur(14px);z-index:1001}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.25}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.c{width:min(1100px,90%);margin:auto}
+.sec{padding:90px 0}
+.hd{text-align:center;margin-bottom:46px}
+.hd h2{font-size:clamp(1.8rem,4vw,2.7rem);margin-bottom:10px}
+.hd p{color:var(--mu);max-width:620px;margin:auto}
+.red{color:var(--red)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:var(--nav);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.nv{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:Cinzel,Georgia,serif;font-weight:800;color:var(--red);white-space:nowrap}
+.logo span{color:var(--gold)}
+.links{display:flex;list-style:none;gap:22px}
+.links a{font-size:.82rem;font-weight:600;color:var(--mu);padding-bottom:4px;border-bottom:2px solid transparent;transition:.25s}
+.links a:hover,.links a.on{color:var(--red);border-color:var(--red)}
+.act{display:flex;gap:10px}
+.ib{width:40px;height:40px;border:1px solid var(--bd);background:var(--sf);border-radius:50%;font-size:1.05rem}
+.mb{display:none}
+#bar{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--gold))}
+.hero{min-height:min(780px,100svh);display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 18% 25%,rgba(212,168,79,.25),transparent 35%),radial-gradient(circle at 82% 78%,rgba(200,16,46,.35),transparent 42%),linear-gradient(135deg,#120d0e,#2b1a1f 55%,#120d0e);background-size:150% 150%;animation:drift 16s ease-in-out infinite alternate}
+.hero::before{content:"☪";position:absolute;right:-70px;top:4%;font-size:440px;line-height:1;color:rgba(255,255,255,.045);animation:spin 90s linear infinite}
+.star{position:absolute;color:var(--gold);opacity:0;animation:tw 5s ease-in-out infinite}
+.hc{position:relative;z-index:1;max-width:860px;padding:80px 0}
+.tag{color:var(--gold);font-style:italic;font-family:Cinzel,Georgia,serif;margin-bottom:14px;font-size:1.05rem}
+.hero h1{font-size:clamp(2.5rem,8.5vw,5.4rem);margin-bottom:22px;letter-spacing:1px}
+.shine{background:linear-gradient(90deg,#d4a84f,#fff1c2,#d4a84f);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite}
+.hero p{color:#e2ddd6;max-width:640px;margin:0 auto 30px}
+.btn{display:inline-block;background:var(--red);color:#fff;padding:14px 32px;border-radius:50px;font-weight:700;border:1px solid var(--red);transition:.3s;box-shadow:0 8px 24px rgba(200,16,46,.4)}
+.btn:hover{background:transparent;color:var(--gold);border-color:var(--gold);transform:translateY(-3px)}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(22px,5vw,64px);margin-top:52px}
+.stats b{display:block;font-family:Cinzel,Georgia,serif;font-size:clamp(1.7rem,4vw,2.5rem);color:var(--gold)}
+.stats span{font-size:.78rem;color:#d0cac1}
+.intro{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+.intro h2{font-size:2rem;margin-bottom:18px}
+.intro p{color:var(--mu);margin-bottom:14px;max-width:62ch}
+.art{min-height:330px;border-radius:50% 50% 14px 14px/38% 38% 14px 14px;background:radial-gradient(circle,rgba(212,168,79,.3),transparent 60%),linear-gradient(135deg,#1f1a1c,#5a0f1f);display:grid;place-items:center;font-size:7rem;color:#fff;position:relative;overflow:hidden;box-shadow:var(--sh)}
+.art::before{content:"";position:absolute;width:240px;height:240px;border:1px solid rgba(212,168,79,.5);border-radius:50%;animation:pulse 3.5s ease-out infinite}
+.art::after{content:"TÜRK";position:absolute;bottom:18px;color:rgba(255,255,255,.14);font-family:Cinzel,Georgia,serif;font-size:2.6rem;font-weight:800;letter-spacing:10px}
+.tls{background:var(--sf)}
+.tools{display:flex;justify-content:center;margin-bottom:30px}
+.chip{padding:8px 18px;border:1px solid var(--bd);background:var(--sf);border-radius:50px;font-size:.84rem;font-weight:600;transition:.2s}
+.chip:hover,.chip.on{background:var(--red);color:#fff;border-color:var(--red)}
+.tl{position:relative;max-width:850px;margin:auto}
+.tl::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:3px;background:var(--bd);border-radius:3px}
+#fill{position:absolute;left:19px;top:0;width:3px;height:0;background:linear-gradient(var(--red),var(--gold));border-radius:3px;z-index:1}
+.ti{position:relative;padding-left:64px;margin-bottom:26px}
+.dot{position:absolute;left:3px;top:18px;width:35px;height:35px;border-radius:50%;background:var(--sf);border:2px solid var(--gold);display:grid;place-items:center;font-size:1rem;z-index:2;transition:.3s}
+.ti.open .dot{background:var(--red);border-color:var(--red);transform:scale(1.14);box-shadow:0 0 0 6px rgba(200,16,46,.18)}
+.card{background:var(--bg);border:1px solid var(--bd);border-radius:6px 16px 6px 16px;box-shadow:var(--sh)}
+.th{width:100%;background:none;border:0;text-align:left;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.dt{color:var(--red);font-size:.78rem;font-weight:700;letter-spacing:.5px}
+.th h3{font-size:1.08rem;margin:4px 0}
+.th small{color:var(--mu)}
+.ex{color:var(--gold);font-size:1.7rem;transition:transform .3s}
+.ti.open .ex{transform:rotate(45deg)}
+.tb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.ti.open .tb{grid-template-rows:1fr}
+.tb>div{overflow:hidden;min-height:0}
+.tb p{margin:0 22px 14px;color:var(--mu);font-size:.94rem;padding-top:14px;border-top:1px solid var(--bd)}
+.kf{margin:0 22px 22px;padding:12px 14px;background:var(--sf);border-left:3px solid var(--gold);font-size:.86rem}
+.kf strong{color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:34px}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.fc{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:26px 20px;text-align:center;box-shadow:var(--sh);position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.fc::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--red),var(--gold))}
+.fc:hover{transform:translateY(-6px);border-color:var(--gold)}
+.fc.hide{display:none}
+.fi{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:rgba(200,16,46,.1);display:grid;place-items:center;font-size:2rem}
+.fc h3{font-size:1rem;margin-bottom:4px}
+.era{color:var(--red);font-size:.8rem;font-weight:600;margin-bottom:8px}
+.fc p{font-size:.88rem;color:var(--mu)}
+.facts{background:linear-gradient(135deg,#251519,#141414);color:#fff}
+.facts .hd p{color:#cbc6be}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.kc{padding:26px 18px;background:rgba(255,255,255,.06);border:1px solid rgba(212,168,79,.3);border-radius:4px 18px 4px 18px;text-align:center}
+.kc i{display:block;font-style:normal;font-size:2.2rem;margin-bottom:8px}
+.kc p{font-size:.88rem;color:#e4e0da}
+.qb{max-width:750px;margin:auto;background:var(--sf);border:1px solid var(--bd);padding:34px;border-radius:16px;box-shadow:var(--sh)}
+.pg{height:6px;background:var(--bd);border-radius:10px;margin-bottom:26px;overflow:hidden}
+#pb{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .4s}
+#qn{color:var(--red);font-weight:700;font-size:.85rem;margin-bottom:10px}
+.qb h3{font-size:1.2rem;margin-bottom:22px}
+#an{display:grid;gap:12px}
+.an{text-align:left;padding:14px 17px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;transition:.2s}
+.an:hover:not(:disabled){border-color:var(--red);background:rgba(200,16,46,.07);transform:translateX(4px)}
+.an:disabled{color:var(--tx);cursor:default}
+.an.good{border-color:#27864a;background:rgba(39,134,74,.15)}
+.an.bad{border-color:var(--red);background:rgba(200,16,46,.13)}
+#fb{min-height:52px;margin-top:14px;font-size:.9rem;font-weight:600}
+.qc{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:12px}
+.qbtn{padding:11px 24px;border:0;background:var(--red);color:#fff;border-radius:50px;font-weight:700}
+.qbtn:disabled{opacity:.4;cursor:not-allowed}
+#rs{display:none;text-align:center}
+#fs{font-family:Cinzel,Georgia,serif;color:var(--gold);font-size:3.4rem;margin:16px 0}
+.cf{position:fixed;top:-30px;z-index:2000;pointer-events:none;animation:fall 3s linear forwards}
+footer{background:#151515;color:#fff;padding:56px 0 20px}
+.fgd{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:36px;margin-bottom:36px}
+footer h3{color:var(--gold);font-size:1.05rem;margin-bottom:14px}
+footer p,footer li{color:#bdbdbd;font-size:.86rem;margin-bottom:8px}
+footer ul{list-style:none}
+footer a:hover{color:var(--gold)}
+.cp{text-align:center;border-top:1px solid #393939;padding-top:20px;color:#888;font-size:.8rem}
+#top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:46px;height:46px;background:var(--red);color:#fff;border:0;border-radius:50%;font-size:1.3rem;z-index:100;opacity:0;visibility:hidden;transition:.3s}
+#top.show{opacity:1;visibility:visible}
+@keyframes drift{to{background-position:100% 100%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.85;transform:scale(1)}}
+@keyframes sh{to{background-position:200%}}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(1.7);opacity:0}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+@media(max-width:850px){.intro{grid-template-columns:1fr}.links{gap:12px}.art{min-height:260px}}
+@media(max-width:700px){.mb{display:inline-block}.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--sf);flex-direction:column;gap:0;padding:10px 5%;border-bottom:1px solid var(--bd)}.links.show{display:flex}.links a{display:block;padding:12px 0;font-size:.92rem}.sec{padding:64px 0}.ti{padding-left:50px}.dot{left:0;width:30px;height:30px;font-size:.85rem}.tl::before,#fill{left:14px}.th{padding:16px}.tb p{margin:0 16px 12px}.kf{margin:0 16px 18px}.qb{padding:22px 16px}.fgd{grid-template-columns:1fr}.hero::before{font-size:300px}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Main navigation">
+  <div class="c nv">
+    <a href="#home" class="logo">TÜRK <span>TARİHİ</span></a>
+    <ul class="links" id="links">
+      <li><a href="#home" class="on">Home</a></li>
+      <li><a href="#origins">Origins</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#figures">Key Figures</a></li>
+      <li><a href="#facts">Facts</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+    </ul>
+    <div class="act">
+      <button class="ib" id="th" aria-label="Switch to dark mode" title="Toggle theme">☾</button>
+      <button class="ib mb" id="mb" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <i id="bar"></i>
+</nav>
+
+<header class="hero" id="home">
+  <div class="c hc">
+    <div class="tag">A journey through centuries</div>
+    <h1>The History<br>of the <span class="shine">Turks</span></h1>
+    <p>From the vast steppes of Central Asia to the modern Republic of Türkiye, discover the civilizations, leaders, struggles and achievements that shaped Turkish history.</p>
+    <a href="#origins" class="btn">Start the journey</a>
+    <div class="stats">
+      <div><b data-n="552">0</b><span>First Turkic Khaganate (CE)</span></div>
+      <div><b data-n="1453">0</b><span>Constantinople conquered</span></div>
+      <div><b data-n="1923">0</b><span>Republic proclaimed</span></div>
+      <div><b data-n="3">0</b><span>Continents of Ottoman rule</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="sec" id="origins">
+  <div class="c intro">
+    <div>
+      <h2>A history without <span class="red">borders</span></h2>
+      <p>The Turkic peoples have a history stretching back many centuries. Early communities across Inner and Central Asia were shaped by nomadic pastoralism, trade, warfare and cultural exchange. Over time, Turkic groups migrated into the Middle East, Anatolia and Eastern Europe and founded powerful states, including the Göktürk, Seljuk and Ottoman empires.</p>
+      <p>In 1923 the Republic of Türkiye was founded under Mustafa Kemal Atatürk. Today, Türkiye carries a complex legacy shaped by centuries of cultural interaction and change.</p>
+    </div>
+    <div class="art" role="img" aria-label="Decorative crescent and star symbol">☪</div>
+  </div>
+</section>
+
+<section class="sec tls" id="timeline">
+  <div class="c">
+    <div class="hd">
+      <h2>Through the <span class="red">centuries</span></h2>
+      <p>Explore eight major periods that shaped Turkic history. Select any period to open it.</p>
+    </div>
+    <div class="tools"><button class="chip" id="all">Expand all</button></div>
+    <div class="tl"><i id="fill"></i><div id="tli"></div></div>
+  </div>
+</section>
+
+<section class="sec" id="figures">
+  <div class="c">
+    <div class="hd">
+      <h2>Key <span class="red">figures</span></h2>
+      <p>Meet some of the influential leaders, thinkers and personalities of Turkic and Turkish history.</p>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="fg" id="fg"></div>
+  </div>
+</section>
+
+<section class="sec facts" id="facts">
+  <div class="c">
+    <div class="hd">
+      <h2>Did you <span style="color:var(--gold)">know?</span></h2>
+      <p>Five surprising facts from the long history of the Turks.</p>
+    </div>
+    <div class="kg" id="kg"></div>
+  </div>
+</section>
+
+<section class="sec" id="quiz">
+  <div class="c">
+    <div class="hd">
+      <h2>History <span class="red">quiz</span></h2>
+      <p>How much do you know about Turkish history? Answer eight questions and see your score.</p>
+    </div>
+    <div class="qb">
+      <div class="pg"><div id="pb"></div></div>
+      <div id="qc">
+        <div id="qn"></div>
+        <h3 id="qt"></h3>
+        <div id="an"></div>
+        <div id="fb" aria-live="polite"></div>
+        <div class="qc"><span id="sd">Score: 0</span><button class="qbtn" id="nx" disabled>Next</button></div>
+      </div>
+      <div id="rs" aria-live="polite">
+        <h2>Quiz completed!</h2>
+        <div id="fs">0/8</div>
+        <p id="rm"></p>
+        <button class="qbtn" id="rt" style="margin-top:22px">Try again ↻</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="c">
+    <div class="fgd">
+      <div><h3>History of the Turks</h3><p>A journey through centuries of history, culture, empires and transformation, from Central Asia to the Republic of Türkiye.</p></div>
+      <div><h3>Explore</h3><ul>
+        <li><a href="#origins">Origins</a></li><li><a href="#timeline">Historical timeline</a></li><li><a href="#figures">Key figures</a></li><li><a href="#facts">Interesting facts</a></li><li><a href="#quiz">History quiz</a></li></ul></div>
+      <div><h3>Historical sources</h3><ul>
+        <li><a href="https://www.britannica.com/topic/Turkic-peoples" target="_blank" rel="noopener noreferrer">Britannica – Turkic Peoples</a></li>
+        <li><a href="https://www.britannica.com/place/Ottoman-Empire" target="_blank" rel="noopener noreferrer">Britannica – Ottoman Empire</a></li>
+        <li><a href="https://www.britannica.com/place/Turkey" target="_blank" rel="noopener noreferrer">Britannica – Türkiye</a></li>
+        <li><a href="https://www.britannica.com/biography/Mustafa-Kemal-Ataturk" target="_blank" rel="noopener noreferrer">Britannica – Atatürk</a></li>
+        <li><a href="https://www.ktb.gov.tr/" target="_blank" rel="noopener noreferrer">Türkiye Ministry of Culture and Tourism</a></li></ul></div>
+    </div>
+    <div class="cp"><p>© 2026 History of the Turks | Educational History Project</p><p>Prepared for learning, exploration and historical awareness.</p></div>
+  </div>
+</footer>
+<button id="top" aria-label="Back to top" title="Back to top">↑</button>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
+
+/* Theme */
+const tb=$('#th');
+const dark=()=>R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+try{const s=localStorage.getItem('turk-theme');if(s)R.dataset.theme=s}catch(e){}
+const sync=()=>{tb.textContent=dark()?'☀':'☾';tb.setAttribute('aria-label',dark()?'Switch to light mode':'Switch to dark mode')};
+tb.onclick=()=>{const n=dark()?'light':'dark';R.dataset.theme=n;try{localStorage.setItem('turk-theme',n)}catch(e){}sync()};sync();
+
+/* Mobile menu */
+const mb=$('#mb'),lk=$('#links');
+const closeMenu=()=>{lk.classList.remove('show');mb.setAttribute('aria-expanded','false');mb.textContent='☰'};
+mb.onclick=()=>{const o=lk.classList.toggle('show');mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰'};
+$$('.links a').forEach(a=>a.onclick=closeMenu);
+
+/* Hero stars + counters */
+for(let i=0;i<26;i++){const s=document.createElement('i');s.className='star';s.textContent='✦';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${8+Math.random()*14}px;animation-delay:${Math.random()*5}s`;$('#home').append(s)}
+$$('[data-n]').forEach(el=>{const n=+el.dataset.n,t0=performance.now();(function f(t){const p=Math.min((t-t0)/1800,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)});
+
+/* Timeline */
+const T=[
+["🐎","Before the 6th century CE","Early Turkic Peoples & Central Asian Origins","Central Asia and Inner Asia","Turkic-speaking communities emerged across Inner Asia over many centuries, and their exact beginnings remain a subject of historical and linguistic research. Horse breeding, pastoralism and seasonal movement shaped daily life, while trade routes let them exchange ideas and technologies with neighboring peoples.","Xiongnu, early Turkic communities and other Inner Asian confederations. The link between some earlier groups and later Turkic peoples is still debated.","Important groups:"],
+["🪨","552–840 CE","Göktürk & Uyghur Khaganates","The rise of Turkic political power","The First Turkic Khaganate was founded in 552 CE under Bumin Qaghan, one of the earliest major states known to use the name Türk. The 8th-century Orkhon inscriptions preserve early written Old Turkic. After the Second Turkic Khaganate ended in 744, the Uyghur Khaganate rose to power before its collapse in 840.","Bumin Qaghan, İstemi Yabghu, Bilge Qaghan, Kül Tigin and Tonyukuk."],
+["🏹","8th–12th centuries","Migration West & The Seljuk Empire","From Central Asia to the Middle East","Turkic groups moved westward over several centuries, and many Oghuz Turks entered the Islamic world. Under Tughril Beg the Great Seljuk Empire expanded into Iran and Iraq. In 1071 Alp Arslan defeated the Byzantine army at the Battle of Manzikert, accelerating the rise of Turkic power in Anatolia.","Seljuk, Tughril Beg, Alp Arslan and Malik-Shah I."],
+["🌙","1299–1453","Rise of the Ottoman Empire","From a small Anatolian principality to an empire","Around the end of the 13th century, Osman I established a small principality in northwestern Anatolia that grew into a powerful state. Expansion into the Balkans followed, with Bursa and then Edirne as early capitals, supported by new administrative, military and commercial institutions.","Osman I, Orhan Gazi, Murad I, Bayezid I and Mehmed I."],
+["👑","1453–17th century","Constantinople & The Ottoman Golden Age","Expansion across three continents","In 1453 Sultan Mehmed II conquered Constantinople, ending the Byzantine Empire; the city became the Ottoman capital, known as Istanbul. Under Selim I and Süleyman I the empire spread across the Middle East, North Africa and southeastern Europe while architecture, literature and the arts flourished. It was a diverse, complex and constantly changing empire.","Mehmed II (Fatih), Selim I, Süleyman I (Kanuni), Mimar Sinan and Piri Reis."],
+["📉","17th century–1922","Transformation, Decline & Fall of the Empire","Reform and the end of a dynasty","From the late 17th century the empire faced military setbacks, territorial losses and financial strain. Reforms such as the Tanzimat (1839–1876) aimed to modernize administration, education, the army and the legal system. It entered the First World War in 1914 with the Central Powers, and after defeat, occupation and the national struggle, the sultanate was abolished in 1922.","Selim III, Mahmud II, Abdülmecid I, Abdülhamid II, Mehmed V and Mehmed VI."],
+["🌅","1919–1923","War of Independence & The Republic","The birth of modern Türkiye","After the First World War and the occupation of parts of Anatolia, a national movement formed under Mustafa Kemal Pasha. The Grand National Assembly opened in Ankara in 1920, and the Treaty of Lausanne in 1923 secured international recognition. On 29 October 1923 the Republic of Türkiye was proclaimed, with Atatürk as its first president.","Mustafa Kemal Atatürk, İsmet İnönü, Fevzi Çakmak, Kazım Karabekir and Halide Edib Adıvar."],
+["🏙️","1923–today","Modern Türkiye: Reforms & Today","A changing republic in the modern world","Under Atatürk the republic introduced major political, legal, educational and cultural reforms, including the Latin-based alphabet in 1928. Multi-party politics followed, with the Democratic Party winning the 1950 election, then decades of instability, military interventions and constitutional change. Türkiye joined NATO in 1952 and is today a diverse republic with a large economy and a significant role in international affairs.","Mustafa Kemal Atatürk, İsmet İnönü, Adnan Menderes and later elected leaders."]];
+$('#tli').innerHTML=T.map((t,i)=>`<article class="ti${i?'':' open'}"><div class="dot">${t[0]}</div><div class="card"><button class="th" aria-expanded="${!i}"><div><span class="dt">${t[1]}</span><h3>${t[2]}</h3><small>${t[3]}</small></div><span class="ex" aria-hidden="true">+</span></button><div class="tb"><div><p>${t[4]}</p><div class="kf"><strong>${t[6]||'Key figures:'}</strong> ${t[5]}</div></div></div></div></article>`).join('');
+const setOpen=(it,o)=>{it.classList.toggle('open',o);it.querySelector('.th').setAttribute('aria-expanded',o)};
+$('#tli').onclick=e=>{const h=e.target.closest('.th');if(h){const it=h.closest('.ti');setOpen(it,!it.classList.contains('open'))}};
+$('#all').onclick=e=>{const items=$$('.ti'),o=!items.every(x=>x.classList.contains('open'));items.forEach(x=>setOpen(x,o));e.target.textContent=o?'Collapse all':'Expand all'};
+
+/* Key figures */
+const F=[["⚔️","Bumin Qaghan","6th century","Founded the First Turkic Khaganate in 552 CE.","k"],["📜","Bilge Qaghan","8th century","Led the Second Turkic Khaganate and is remembered through the Orkhon inscriptions.","k"],["🏇","Alp Arslan","11th century","Seljuk sultan who defeated Byzantine forces at Manzikert in 1071.","s"],["🏛️","Osman I","13th–14th century","Founder of the Ottoman dynasty and its early principality.","o"],["👑","Mehmed II","15th century","Conquered Constantinople in 1453 and became known as Fatih Sultan Mehmed.","o"],["⚖️","Süleyman I","16th century","Expanded Ottoman influence and became known as Kanuni Sultan Süleyman.","o"],["🧭","Piri Reis","16th century","Ottoman admiral and cartographer known for his important maps and geographical work.","o"],["🏗️","Mimar Sinan","16th century","Chief Ottoman architect responsible for remarkable works including the Selimiye Mosque.","o"],["⭐","Mustafa Kemal Atatürk","1881–1938","Led the national struggle and became the founder and first president of the Republic of Türkiye.","r"]];
+const FT=[["all","All"],["k","Khaganates"],["s","Seljuks"],["o","Ottomans"],["r","Republic"]];
+$('#fg').innerHTML=F.map(f=>`<article class="fc" data-t="${f[4]}"><div class="fi">${f[0]}</div><h3>${f[1]}</h3><div class="era">${f[2]}</div><p>${f[3]}</p></article>`).join('');
+$('#chips').innerHTML=FT.map((c,i)=>`<button class="chip${i?'':' on'}" data-f="${c[0]}">${c[1]}</button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#chips .chip').forEach(x=>x.classList.toggle('on',x===b));$$('.fc').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.t!==b.dataset.f))};
+
+/* Facts */
+$('#kg').innerHTML=[["🐎","Horses played an important role in the military, economy and everyday life of many early Turkic steppe societies."],["🪨","The Orkhon inscriptions are among the oldest surviving written monuments in the Old Turkic language."],["🌍","The Ottoman Empire controlled territories in Europe, Asia and Africa at different points in its history."],["🏙️","Constantinople became the Ottoman capital after Mehmed II conquered the city in 1453."],["📅","The Republic of Türkiye was officially proclaimed on 29 October 1923. This date is celebrated as Republic Day."]].map(f=>`<article class="kc"><i>${f[0]}</i><p>${f[1]}</p></article>`).join('');
+
+/* Scroll: progress, back-to-top, timeline fill */
+const tl=$('.tl'),top_=$('#top');
+function onScroll(){
+  const h=R.scrollHeight-innerHeight;
+  $('#bar').style.width=(h>0?scrollY/h*100:0)+'%';
+  top_.classList.toggle('show',scrollY>450);
+  const r=tl.getBoundingClientRect();
+  $('#fill').style.height=Math.min(Math.max((innerHeight*.55-r.top)/r.height,0),1)*100+'%';
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+top_.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+/* Active nav */
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-25% 0px -65% 0px'});
+$$('header[id],section[id]').forEach(s=>so.observe(s));
+
+/* Quiz */
+const Q=[
+["Where did early Turkic peoples primarily develop?",["Central Asia and Inner Asia","South America","Western Europe","Australia"],0,"Early Turkic communities developed across Inner and Central Asia."],
+["Who founded the First Turkic Khaganate in 552 CE?",["Osman I","Bumin Qaghan","Mehmed II","Alp Arslan"],1,"Bumin Qaghan established the First Turkic Khaganate in 552 CE."],
+["In which year was Constantinople conquered by the Ottomans?",["1071","1299","1453","1923"],2,"Mehmed II conquered Constantinople in 1453."],
+["Who founded the Republic of Türkiye?",["Süleyman I","Orhan Gazi","Bilge Qaghan","Mustafa Kemal Atatürk"],3,"Mustafa Kemal Atatürk led the national struggle and founded the Republic in 1923."],
+["On which date was the Republic of Türkiye proclaimed?",["29 October 1923","23 April 1920","30 August 1922","19 May 1919"],0,"The Republic of Türkiye was proclaimed on 29 October 1923."],
+["Which battle of 1071 opened Anatolia to Turkic settlement?",["Manzikert","Lausanne","Kosovo","Mohács"],0,"Alp Arslan defeated the Byzantine army at Manzikert in 1071."],
+["Which language do the Orkhon inscriptions preserve?",["Old Turkic","Latin","Ancient Greek","Sanskrit"],0,"They preserve early written Old Turkic from the 8th century."],
+["When was the Latin-based Turkish alphabet adopted?",["1928","1453","1071","1950"],0,"The Latin-based alphabet was adopted in 1928 under Atatürk."]];
+let qi=0,sc=0,st=0,done=false;
+const upd=()=>$('#sd').textContent=`Score: ${sc}`+(st>1?` · 🔥 ${st} in a row`:'');
+function load(){
+  done=false;const q=Q[qi];
+  $('#qn').textContent=`QUESTION ${qi+1} OF ${Q.length}`;$('#qt').textContent=q[0];$('#fb').textContent='';
+  $('#nx').disabled=true;$('#nx').textContent=qi===Q.length-1?'See results':'Next';
+  $('#pb').style.width=qi/Q.length*100+'%';upd();
+  const a=$('#an');a.innerHTML='';
+  q[1].map((t,i)=>({t,ok:i===q[2]})).sort(()=>Math.random()-.5).forEach(o=>{const b=document.createElement('button');b.className='an';b.textContent=o.t;b.dataset.ok=o.ok;b.onclick=()=>pick(o.ok,b);a.append(b)});
+}
+function pick(ok,b){
+  if(done)return;done=true;
+  $$('.an').forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('good')});
+  const f=$('#fb');
+  if(ok){sc++;st++;f.textContent='✓ Correct! '+Q[qi][3];f.style.color='#27864a'}
+  else{st=0;b.classList.add('bad');f.textContent='✗ Not quite. '+Q[qi][3];f.style.color='var(--red)'}
+  upd();$('#nx').disabled=false;
+}
+$('#nx').onclick=()=>{if(!done)return;qi++;qi<Q.length?load():results()};
+function results(){
+  $('#qc').style.display='none';$('#rs').style.display='block';$('#pb').style.width='100%';
+  $('#fs').textContent=`${sc}/${Q.length}`;
+  $('#rm').textContent=sc===Q.length?'Outstanding! You are a true history enthusiast. 🇹🇷':sc>=5?'Well done! You have a good understanding of Turkish history.':'Keep exploring! Every great historian starts by learning.';
+  if(sc===Q.length)for(let i=0;i<40;i++){const c=document.createElement('i');c.className='cf';c.textContent=['🎉','⭐','✨','🌙'][i%4];c.style.cssText=`left:${Math.random()*100}%;font-style:normal;font-size:${16+Math.random()*16}px;animation-delay:${Math.random()*.8}s`;document.body.append(c);setTimeout(()=>c.remove(),4200)}
+}
+$('#rt').onclick=()=>{qi=0;sc=0;st=0;$('#rs').style.display='none';$('#qc').style.display='block';load()};
+load();
+</script>
+</body>
+</html>
